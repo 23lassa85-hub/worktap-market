@@ -1,0 +1,62 @@
+$inkColor: #2d2d2d;
+$mutedTone: #777;
+$surfaceColor: #ffffff;
+$canvasColor: #ffffff;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+.flow {
+  width: 100%;
+  background: $canvasColor;
+  padding: {
+    top: 70px;
+    bottom: 80px;
+  }
+  .flowLayout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    .flowHeading {
+      margin-bottom: 50px;
+      h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: $inkColor;
+        margin-bottom: 8px;
+      }
+      p {
+        font-size: 15px;
+        color: $mutedTone;
+      }
+    }
+    .flowStepList {
+      @include cluster(space-between, flex-start);
+      gap: 40px;
+      .flowStepItem {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        img {
+          width: 80px;
+          height: 80px;
+          object-fit: contain;
+        }
+        h3 {
+          font-size: 17px;
+          font-weight: 600;
+          color: $inkColor;
+        }
+        p {
+          font-size: 14px;
+          color: $mutedTone;
+          line-height: 1.65;
+        }
+      }
+    }
+  }
+}

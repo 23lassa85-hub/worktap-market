@@ -1,0 +1,174 @@
+$accentColor: #3cb550;
+$inkColor: #2d2d2d;
+$mutedTone: #888;
+$surfaceColor: #ffffff;
+$canvasColor: #f8f8fc;
+$lineColor: #e8e8e8;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+%input-base {
+  border: none;
+  border-bottom: 1px solid $lineColor;
+  background: transparent;
+  font-size: 14px;
+  font-family: inherit;
+  color: $inkColor;
+  outline: none;
+  padding: 4px 0;
+}
+
+.catalog {
+  width: 100%;
+  background: $surfaceColor;
+  padding: {
+    top: 44px;
+    bottom: 70px;
+  }
+  .catalogLayout {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 28px;
+    .catalogToolbar {
+      @include cluster(space-between, center);
+      margin-bottom: 28px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid $lineColor;
+      h2 {
+        font-size: 20px;
+        font-weight: 700;
+        color: $inkColor;
+      }
+      .catalogControls {
+        @include cluster;
+        gap: 14px;
+        .catalogPriceField {
+          position: relative;
+          display: inline-block;
+          .catalogPriceHint {
+            position: absolute;
+            left: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: $mutedTone;
+            font-size: 14px;
+            pointer-events: none;
+          }
+        }
+        .catalogPriceInput {
+          @extend %input-base;
+          width: 150px;
+          &::-webkit-outer-spin-button,
+          &::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+          }
+        }
+        .catalogSeparator {
+          color: $mutedTone;
+          font-size: 14px;
+        }
+        .catalogSortBox {
+          border: 1px solid $lineColor;
+          border-radius: 6px;
+          background: $surfaceColor;
+          font-size: 14px;
+          font-family: inherit;
+          color: $accentColor;
+          padding: 6px 30px 6px 12px;
+          outline: none;
+          cursor: pointer;
+          appearance: none;
+          background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23888' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+          background-repeat: no-repeat;
+          background-position: right 10px center;
+        }
+      }
+    }
+    .catalogRows {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      .catalogEntry {
+        @include cluster(space-between, flex-start);
+        gap: 24px;
+        padding: 24px 0;
+        border-bottom: 1px solid $lineColor;
+        .catalogLead {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          h3 {
+            font-size: 18px;
+            font-weight: 700;
+            color: $inkColor;
+          }
+          .catalogAuthorRow {
+            @include cluster;
+            gap: 14px;
+            .catalogPortrait {
+              width: 54px;
+              height: 54px;
+              border-radius: 50%;
+              object-fit: cover;
+              flex-shrink: 0;
+            }
+            .catalogAuthorMeta {
+              display: flex;
+              flex-direction: column;
+              gap: 3px;
+              .catalogAuthorName {
+                font-size: 14px;
+                font-weight: 600;
+                color: $inkColor;
+              }
+              .catalogAuthorStats {
+                font-size: 13px;
+                color: $mutedTone;
+              }
+              .catalogRatingRow {
+                @include cluster;
+                gap: 8px;
+                .catalogRating {
+                  height: 18px;
+                  object-fit: contain;
+                }
+                .catalogReviewCount {
+                  font-size: 13px;
+                  color: $mutedTone;
+                }
+              }
+            }
+          }
+        }
+        .catalogAside {
+          flex-shrink: 0;
+          min-width: 200px;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-end;
+          gap: 6px;
+          padding-top: 4px;
+          .catalogBudget {
+            font-size: 16px;
+            font-weight: 700;
+            color: $accentColor;
+          }
+          .catalogPublished {
+            font-size: 13px;
+            color: $mutedTone;
+          }
+          .catalogOffersCount {
+            font-size: 13px;
+            color: $mutedTone;
+            margin-top: 10px;
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,277 @@
+$accentColor: #3cb550;
+$warmTone: #f7941d;
+$inkColor: #2d2d2d;
+$mutedTone: #555555;
+$surfaceColor: #ffffff;
+$canvasColor: #f8f8fc;
+$lineColor: #e0e0e0;
+$light-purple: #f0f0f8;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+%badge-card {
+  position: absolute;
+  background: $surfaceColor;
+  border-radius: 50px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+  z-index: 3;
+}
+
+.profileHero {
+  width: 100%;
+  min-height: 90vh;
+  background: $canvasColor;
+  position: relative;
+  padding: {
+    top: 120px;
+    bottom: 60px;
+  }
+
+  .profileHeroQuickBadge {
+    position: absolute;
+    top: 260px;
+    left: 0;
+    background: $warmTone;
+    color: $surfaceColor;
+    border-radius: 0 50px 50px 0;
+    padding: 14px 24px 14px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 10;
+    @include cluster;
+    gap: 12px;
+    box-shadow: 0 4px 12px rgba(247, 148, 29, 0.3);
+    transition: background 0.2s;
+
+    &:hover {
+      background: #d97210;
+    }
+
+    .profileHeroQuickArrow {
+      font-size: 16px;
+      font-weight: 700;
+    }
+  }
+
+  .profileHeroInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    @include cluster(space-between, center);
+    gap: 40px;
+
+    .profileHeroLead {
+      flex: 0 0 52%;
+      max-width: 52%;
+      display: flex;
+      flex-direction: column;
+
+      .profileHeroJobTitle {
+        font-size: 16px;
+        font-weight: 600;
+        color: $warmTone;
+        margin-bottom: 8px;
+      }
+
+      h1 {
+        font-size: 38px;
+        font-weight: 700;
+        color: $inkColor;
+        line-height: 1.25;
+        margin-bottom: 18px;
+
+        .profileHeroHighlight {
+          color: $accentColor;
+        }
+      }
+
+      .profileHeroBiography {
+        font-size: 14px;
+        color: $mutedTone;
+        line-height: 1.65;
+        margin-bottom: 24px;
+      }
+
+      .profileHeroSkillList {
+        @include cluster;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-bottom: 28px;
+
+        .profileHeroChip {
+          background: transparent;
+          border: 1px solid $lineColor;
+          border-radius: 6px;
+          padding: 6px 16px;
+          font-size: 13px;
+          color: #444;
+          transition:
+            border-color 0.2s,
+            color 0.2s;
+          cursor: default;
+
+          &:hover {
+            border-color: $accentColor;
+            color: $accentColor;
+          }
+        }
+      }
+
+      .profileHeroDetailsBtn {
+        @include cluster(space-between, center);
+        background: $light-purple;
+        border: none;
+        border-radius: 12px;
+        padding: 14px 20px;
+        width: 100%;
+        max-width: 440px;
+        font-size: 15px;
+        font-weight: 500;
+        color: $inkColor;
+        font-family: inherit;
+        cursor: pointer;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #e3e3f0;
+        }
+
+        .profileHeroArrow {
+          font-size: 18px;
+          color: $inkColor;
+        }
+      }
+    }
+
+    .profileHeroAside {
+      flex: 0 0 44%;
+      max-width: 44%;
+      @include cluster(center, center);
+
+      .profileHeroVisualArea {
+        position: relative;
+        width: 420px;
+        height: 420px;
+
+        .profileHeroRingTop {
+          position: absolute;
+          top: -50px;
+          left: 20px;
+          width: 100px;
+          height: 100px;
+          z-index: 0;
+        }
+
+        .profileHeroRingBottom {
+          position: absolute;
+          bottom: -30px;
+          right: -20px;
+          width: 170px;
+          height: 170px;
+          z-index: 0;
+        }
+
+        .profileHeroPatternDots {
+          position: absolute;
+          bottom: 20px;
+          left: -40px;
+          width: 76px;
+          height: 60px;
+          background-image: radial-gradient(
+            circle,
+            rgba(247, 148, 29, 0.45) 2px,
+            transparent 2px
+          );
+          background-size: 12px 12px;
+          z-index: 0;
+        }
+
+        .profileHeroZigzagShape {
+          position: absolute;
+          top: 100px;
+          right: -20px;
+          width: 60px;
+          height: 30px;
+          object-fit: contain;
+          z-index: 0;
+        }
+
+        .profileHeroAvatarStage {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          z-index: 2;
+
+          .profileHeroPortrait {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            display: block;
+          }
+
+          .profileHeroStatusBadge {
+            @extend %badge-card;
+            top: 150px;
+            left: -50px;
+            padding: 8px 18px;
+            @include cluster;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            color: $accentColor;
+
+            .profileHeroStatusDot {
+              width: 8px;
+              height: 8px;
+              border-radius: 50%;
+              background: $accentColor;
+            }
+          }
+
+          .profileHeroSettingsBtn {
+            position: absolute;
+            top: 24px;
+            right: 28px;
+            background: none;
+            border: none;
+            padding: 0;
+            cursor: pointer;
+            z-index: 4;
+            transition: transform 0.2s;
+
+            img {
+              width: 44px;
+              height: 44px;
+              display: block;
+            }
+
+            &:hover {
+              transform: rotate(30deg);
+            }
+          }
+
+          .profileHeroRatingBadge {
+            @extend %badge-card;
+            bottom: 0px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 10px 24px;
+            border-radius: 14px;
+            @include cluster(center, center);
+
+            img {
+              height: 22px;
+              object-fit: contain;
+            }
+          }
+        }
+      }
+    }
+  }
+}

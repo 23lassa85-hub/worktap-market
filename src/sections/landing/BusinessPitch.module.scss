@@ -1,0 +1,92 @@
+$inkColor: #2d2d2d;
+$surfaceColor: #ffffff;
+$canvasColor: #ffb800;
+$purple: #7b61d9;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+.pitch {
+  width: 100%;
+  background: $canvasColor;
+  padding: {
+    top: 70px;
+    bottom: 70px;
+  }
+  .pitchLayout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    @include cluster(space-between, center);
+    gap: 60px;
+    .pitchLead {
+      flex: 0 0 50%;
+      max-width: 50%;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      h2 {
+        font-size: 28px;
+        font-weight: 700;
+        color: $surfaceColor;
+      }
+      .pitchRows {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        .pitchRow {
+          @include cluster;
+          gap: 16px;
+          background: $surfaceColor;
+          border-radius: 10px;
+          padding: 14px 20px;
+          img {
+            width: 36px;
+            height: 36px;
+            object-fit: contain;
+            flex-shrink: 0;
+          }
+          p {
+            font-size: 15px;
+            color: $inkColor;
+            font-weight: 500;
+          }
+        }
+      }
+      .pitchTagline {
+        font-size: 16px;
+        font-weight: 600;
+        color: $surfaceColor;
+      }
+      .pitchCta {
+        background: $purple;
+        color: $surfaceColor;
+        border: none;
+        border-radius: 50px;
+        padding: 13px 36px;
+        font-size: 16px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        align-self: flex-start;
+        transition: background 0.2s;
+        &:hover {
+          background: #6a50c2;
+        }
+      }
+    }
+    .pitchAside {
+      flex: 1;
+      @include cluster(flex-end, center);
+      img {
+        width: 100%;
+        max-width: 480px;
+        object-fit: contain;
+        border-radius: 12px;
+      }
+    }
+  }
+}

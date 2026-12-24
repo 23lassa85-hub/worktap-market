@@ -1,0 +1,110 @@
+$accentColor: #3cb550;
+$warmTone: #f7941d;
+$inkColor: #2d2d2d;
+$mutedTone: #999;
+$surfaceColor: #ffffff;
+$lineColor: #e0e0e0;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+%plainNavLink {
+  text-decoration: none;
+  font-size: 15px;
+  font-family: inherit;
+  transition: color 0.2s;
+}
+
+.guestNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+
+  .guestBarBarInner {
+    max-width: 1200px;
+    margin: {
+      left: auto;
+      right: auto;
+    }
+    height: 68px;
+    @include cluster(space-between);
+    padding: {
+      left: 28px;
+      right: 28px;
+    }
+
+    .guestBarBrand {
+      @include cluster;
+      img {
+        height: 36px;
+        object-fit: contain;
+      }
+    }
+
+    .guestBarMenuItems {
+      list-style: none;
+      @include cluster(center);
+      gap: 30px;
+
+      li {
+        .guestBarNavLink {
+          @extend %plainNavLink;
+          color: $inkColor;
+
+          &:hover {
+            color: $accentColor;
+          }
+        }
+
+        .guestBarSelectedLink {
+          color: $accentColor;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .guestBarActions {
+      @include cluster;
+      gap: 18px;
+
+      .guestBarRegisterBtn {
+        @extend %plainNavLink;
+        background: none;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+        color: $accentColor;
+        font-weight: 500;
+
+        &:hover {
+          color: #2d9940;
+        }
+      }
+
+      .guestBarSignInBtn {
+        background: $accentColor;
+        color: $surfaceColor;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 26px;
+        font-size: 15px;
+        font-weight: 500;
+        cursor: pointer;
+        font-family: inherit;
+        transition: background 0.2s;
+
+        &:hover {
+          background: #2d9940;
+        }
+      }
+    }
+  }
+}

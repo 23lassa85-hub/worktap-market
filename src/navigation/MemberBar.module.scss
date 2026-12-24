@@ -1,0 +1,120 @@
+$accentColor: #3cb550;
+$warmTone: #f7941d;
+$inkColor: #2d2d2d;
+$mutedTone: #999;
+$surfaceColor: #ffffff;
+$lineColor: #e0e0e0;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+%plainNavLink {
+  text-decoration: none;
+  font-size: 15px;
+  font-family: inherit;
+  transition: color 0.2s;
+}
+
+.memberNav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.07);
+
+  .memberBarBarInner {
+    max-width: 1200px;
+    margin: {
+      left: auto;
+      right: auto;
+    }
+    height: 68px;
+    @include cluster(space-between);
+    padding: {
+      left: 28px;
+      right: 28px;
+    }
+
+    .memberBarBrand {
+      @include cluster;
+      img {
+        height: 36px;
+        object-fit: contain;
+      }
+    }
+
+    .memberBarMenuItems {
+      list-style: none;
+      @include cluster(center);
+      gap: 30px;
+
+      li {
+        .memberBarNavLink {
+          @extend %plainNavLink;
+          color: $inkColor;
+
+          &:hover {
+            color: $accentColor;
+          }
+        }
+
+        .memberBarSelectedLink {
+          color: $accentColor;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .memberBarAccountZone {
+      @include cluster;
+      gap: 10px;
+
+      .memberBarToolBtn {
+        background: none;
+        border: none;
+        font-size: 18px;
+        cursor: pointer;
+        color: $mutedTone;
+        padding: 4px;
+        transition: color 0.2s;
+
+        &:hover {
+          color: $inkColor;
+        }
+      }
+
+      .memberBarUserCard {
+        @include cluster;
+        gap: 10px;
+        margin-left: 8px;
+        cursor: pointer;
+        text-decoration: none;
+        color: inherit;
+
+        .memberBarFullName {
+          font-size: 15px;
+          font-weight: 500;
+          color: $inkColor;
+        }
+
+        .memberBarAvatar {
+          width: 38px;
+          height: 38px;
+          border-radius: 50%;
+          object-fit: cover;
+        }
+
+        .memberBarChevron {
+          font-size: 14px;
+          color: $mutedTone;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,84 @@
+$inkColor: #2d2d2d;
+$mutedTone: #888;
+$surfaceColor: #ffffff;
+$canvasColor: #ebebf5;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+.footer {
+  width: 100%;
+  background: $canvasColor;
+  padding: {
+    top: 60px;
+    bottom: 0;
+  }
+  .footerLayout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    .footerColumns {
+      @include cluster(space-between, flex-start);
+      gap: 40px;
+      padding-bottom: 48px;
+      .footerColumn {
+        flex: 1;
+        h4 {
+          font-size: 16px;
+          font-weight: 700;
+          color: $inkColor;
+          margin-bottom: 18px;
+        }
+        ul {
+          list-style: none;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+          li {
+            font-size: 14px;
+            color: $mutedTone;
+            cursor: pointer;
+            transition: color 0.2s;
+            &:hover {
+              color: $inkColor;
+            }
+          }
+        }
+        .footerSocialLinks {
+          @include cluster;
+          gap: 10px;
+          .footerSocialLink {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            transition: transform 0.2s;
+            img {
+              width: 36px;
+              height: 36px;
+              object-fit: contain;
+            }
+            &:hover {
+              transform: translateY(-2px);
+            }
+          }
+        }
+      }
+    }
+    .footerCopyright {
+      border-top: 1px solid #d8d8e8;
+      padding: {
+        top: 20px;
+        bottom: 20px;
+      }
+      @include cluster(center, center);
+      p {
+        font-size: 13px;
+        color: $mutedTone;
+      }
+    }
+  }
+}

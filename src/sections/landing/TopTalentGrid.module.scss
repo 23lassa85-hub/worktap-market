@@ -1,0 +1,145 @@
+$accentColor: #3cb550;
+$warmTone: #f7941d;
+$inkColor: #2d2d2d;
+$mutedTone: #888;
+$surfaceColor: #ffffff;
+$canvasColor: #f8f8fc;
+$all-bg: #eeeef8;
+$lineColor: #e8e8e8;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+%btn-base {
+  width: 100%;
+  padding: 11px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+
+.talent {
+  width: 100%;
+  background: $canvasColor;
+  padding: {
+    top: 60px;
+    bottom: 70px;
+  }
+  .talentLayout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: $inkColor;
+      margin-bottom: 30px;
+    }
+    .talentCards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      .talentEntry {
+        background: $surfaceColor;
+        border-radius: 12px;
+        border: 1px solid $lineColor;
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+        .talentCardTop {
+          @include cluster;
+          gap: 14px;
+          .talentAvatarBox {
+            position: relative;
+            flex-shrink: 0;
+            .talentPortrait {
+              width: 70px;
+              height: 70px;
+              border-radius: 50%;
+              object-fit: cover;
+            }
+            .talentDot {
+              position: absolute;
+              bottom: 3px;
+              right: 3px;
+              width: 13px;
+              height: 13px;
+              border-radius: 50%;
+              background: $accentColor;
+              border: 2px solid $surfaceColor;
+            }
+          }
+          .talentMeta {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            h3 {
+              font-size: 15px;
+              font-weight: 600;
+              color: $inkColor;
+            }
+            .talentRoleLabel {
+              font-size: 13px;
+              font-weight: 500;
+              color: $warmTone;
+            }
+            .talentProjectsCount {
+              font-size: 13px;
+              color: $mutedTone;
+            }
+            .talentRating {
+              height: 20px;
+              object-fit: contain;
+              margin-top: 2px;
+            }
+          }
+        }
+        .talentAction {
+          @extend %btn-base;
+          border: 1.5px solid $accentColor;
+          background: $surfaceColor;
+          color: $accentColor;
+          &:hover {
+            background: $accentColor;
+            color: $surfaceColor;
+          }
+        }
+        .talentActionSolid {
+          background: $accentColor;
+          color: $surfaceColor;
+          border-color: $accentColor;
+          &:hover {
+            background: #2d9940;
+            border-color: #2d9940;
+          }
+        }
+      }
+      .talentMoreCell {
+        background: $all-bg;
+        border-radius: 12px;
+        @include cluster(center, center);
+        min-height: 120px;
+        .talentMoreAction {
+          background: none;
+          border: none;
+          color: $accentColor;
+          font-size: 16px;
+          font-weight: 500;
+          font-family: inherit;
+          cursor: pointer;
+          transition: color 0.2s;
+          &:hover {
+            color: #2d9940;
+          }
+        }
+      }
+    }
+  }
+}

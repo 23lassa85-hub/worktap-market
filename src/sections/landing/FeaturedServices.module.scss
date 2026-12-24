@@ -1,0 +1,127 @@
+$accentColor: #3cb550;
+$inkColor: #2d2d2d;
+$mutedTone: #666;
+$surfaceColor: #ffffff;
+$canvasColor: #f8f8fc;
+$all-bg: #eeeef8;
+$lineColor: #e8e8e8;
+
+@mixin cluster($justify: flex-start, $align: center) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+}
+
+%btn-base {
+  width: 100%;
+  padding: 11px;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 500;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.22s;
+}
+
+.offers {
+  width: 100%;
+  background: $canvasColor;
+  padding: {
+    top: 60px;
+    bottom: 70px;
+  }
+  .offersLayout {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 28px;
+    h2 {
+      font-size: 28px;
+      font-weight: 700;
+      color: $inkColor;
+      margin-bottom: 30px;
+    }
+    .offersCards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      .offersEntry {
+        background: $surfaceColor;
+        border-radius: 12px;
+        border: 1px solid $lineColor;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        .offersCardHead {
+          @include cluster;
+          gap: 12px;
+          img {
+            width: 46px;
+            height: 46px;
+            border-radius: 50%;
+            object-fit: cover;
+            flex-shrink: 0;
+          }
+          h3 {
+            font-size: 15px;
+            font-weight: 600;
+            color: $inkColor;
+            line-height: 1.35;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+          }
+        }
+        p {
+          font-size: 14px;
+          color: $mutedTone;
+          line-height: 1.65;
+          flex: 1;
+          display: -webkit-box;
+          -webkit-line-clamp: 5;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+        }
+        .offersAction {
+          @extend %btn-base;
+          border: 1.5px solid $accentColor;
+          background: $surfaceColor;
+          color: $accentColor;
+          &:hover {
+            background: $accentColor;
+            color: $surfaceColor;
+          }
+        }
+        .offersActionSolid {
+          background: $accentColor;
+          color: $surfaceColor;
+          border-color: $accentColor;
+          &:hover {
+            background: #2d9940;
+            border-color: #2d9940;
+          }
+        }
+      }
+      .offersMoreCell {
+        background: $all-bg;
+        border-radius: 12px;
+        @include cluster(center, center);
+        min-height: 100px;
+        .offersMoreAction {
+          background: none;
+          border: none;
+          color: $accentColor;
+          font-size: 16px;
+          font-weight: 500;
+          font-family: inherit;
+          cursor: pointer;
+          transition: color 0.2s;
+          &:hover {
+            color: #2d9940;
+          }
+        }
+      }
+    }
+  }
+}
